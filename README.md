@@ -3,8 +3,6 @@
 Match Checker compares a resume with a job post. It shows which requirements are
 met, partly met or missing, and the exact resume line that proves each match.
 
-This is still in progress.
-
 ## The idea
 If you ask an AI whether a resume fits a job, it can say the person knows
 something that isn't written anywhere in the resume. So here the AI has to quote
