@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    image: match-checker
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      USE_SEARCH: ${USE_SEARCH:-0}
+    volumes:
+      - data:/data
+
+  ui:
+    image: match-checker
+    command: streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  data:
